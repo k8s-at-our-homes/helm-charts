@@ -21,3 +21,21 @@ app.kubernetes.io/version: {{ .Values.machineLearning.image.tag | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 helm.sh/chart: {{ include "immich.chartName" . }}
 {{- end -}}
+{{/*
+The ML container moves off port 3003 when the animals sidecar takes it over
+*/}}
+{{- define "immich.worker.port" -}}
+{{- if .Values.machineLearning.animals.enabled -}}
+{{ .Values.machineLearning.animals.upstreamPort }}
+{{- else -}}
+3003
+{{- end -}}
+{{- end -}}
+
+{{- define "immich.worker.portName" -}}
+{{- if .Values.machineLearning.animals.enabled -}}
+ml
+{{- else -}}
+http
+{{- end -}}
+{{- end -}}

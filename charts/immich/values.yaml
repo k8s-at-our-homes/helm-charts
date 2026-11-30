@@ -74,6 +74,37 @@ machineLearning:
     objectRecognition: # 'immich-app/ViT-L-16-SigLIP-384__webli'
     faceRecognition: # 'immich-app/buffalo_l'
 
+  # Animal detection sidecar (https://github.com/rtp4jc/immich-animals).
+  # Runs in the machine-learning pod and takes over port 3003, moving the ML container to upstreamPort.
+  # Run Face Detection -> Refresh in Immich after enabling or disabling.
+  animals:
+    enabled: false
+    image:
+      registry: ghcr.io
+      repository: rtp4jc/animal-ml
+      tag: 0.3.1
+      pullPolicy: IfNotPresent
+    upstreamPort: 3004
+    # Unset values fall back to the sidecar defaults
+    keepHumanFaces: # true
+    dog:
+      minScore: # 0.3
+      maxDistance: # 0.375
+    cat:
+      minScore: # 0.3
+      maxDistance: # 0.35
+    immichMaxDistance: # 0.5
+    modelTTL: # 300
+    upstreamTimeout: # 120
+    upstreamPingTimeout: # 1.5
+    extraEnv: []
+#    resources:
+#      requests:
+#        cpu: 10m
+#        memory: 128Mi
+#      limits:
+#        memory: 1Gi
+
 #  resources:
 #    requests:
 #      cpu: 10m
