@@ -16,12 +16,64 @@ spec:
         {{- include "immich.worker.podLabels" . | nindent 8 }}
     spec:
       containers:
+        {{- with .Values.machineLearning.animals }}
+        {{- if .enabled }}
+        - name: animal-ml
+          image: "{{ .image.registry }}/{{ .image.repository }}:{{ .image.tag }}"
+          imagePullPolicy: {{ .image.pullPolicy }}
+          env:
+            - name: UPSTREAM_ML_URL
+              value: http://localhost:{{ .upstreamPort }}
+            - name: TZ
+              value: {{ $.Values.timezone }}
+            {{- $settings := dict
+                "KEEP_HUMAN_FACES" .keepHumanFaces
+                "DOG_MIN_SCORE" .dog.minScore
+                "DOG_MAX_DISTANCE" .dog.maxDistance
+                "CAT_MIN_SCORE" .cat.minScore
+                "CAT_MAX_DISTANCE" .cat.maxDistance
+                "IMMICH_MAX_DISTANCE" .immichMaxDistance
+                "MODEL_TTL" .modelTTL
+                "UPSTREAM_TIMEOUT" .upstreamTimeout
+                "UPSTREAM_PING_TIMEOUT" .upstreamPingTimeout }}
+            {{- range $name, $value := $settings }}
+            {{- if not (kindIs "invalid" $value) }}
+            - name: {{ $name }}
+              value: {{ $value | toString | quote }}
+            {{- end }}
+            {{- end }}
+            {{- with .extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          # Models load at startup; /ping also checks the ML container, so only use it for readiness
+          startupProbe:
+            httpGet:
+              port: http
+              path: /
+            failureThreshold: 30
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              port: http
+              path: /
+          readinessProbe:
+            httpGet:
+              port: http
+              path: /ping
+          ports:
+            - name: http
+              containerPort: 3003
+          {{- with .resources }}
+          resources: {{ toYaml . | nindent 12 }}
+          {{- end }}
+        {{- end }}
+        {{- end }}
         - name: server
           image: "{{ .Values.machineLearning.image.registry }}/{{ .Values.machineLearning.image.repository }}:{{ .Values.machineLearning.image.tag }}"
           imagePullPolicy: {{ .Values.machineLearning.image.pullPolicy }}
           env:
             - name: IMMICH_PORT
-              value: '3003'
+              value: '{{ include "immich.worker.port" . }}'
             - name: TZ
               value: {{ .Values.timezone }}
             {{- with .Values.machineLearning.modelPreload.objectRecognition }}
@@ -41,18 +93,18 @@ spec:
             {{- end }}
           livenessProbe:
             httpGet:
-              port: http
+              port: {{ include "immich.worker.portName" . }}
               path: /ping
           readinessProbe:
             httpGet:
-              port: http
+              port: {{ include "immich.worker.portName" . }}
               path: /ping
           volumeMounts:
             - name: cache
               mountPath: /cache
           ports:
-            - name: http
-              containerPort: 3003
+            - name: {{ include "immich.worker.portName" . }}
+              containerPort: {{ include "immich.worker.port" . }}
           resources: {{ toYaml .Values.machineLearning.resources | nindent 12 }}
       volumes:
         - name: cache
