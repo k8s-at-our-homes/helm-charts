@@ -1,4 +1,4 @@
-FROM ghcr.io/gchq/cyberchef:11.6.0 AS upstream
+FROM ghcr.io/gchq/cyberchef:11.7.0 AS upstream
 
 # Apply patches to override default options
 FROM alpine:3.24 AS patcher
