@@ -852,6 +852,14 @@ entries:
     version: 1.0.0
   cyberchef:
   - apiVersion: v2
+    created: "2026-12-11T08:53:07.991878903Z"
+    digest: 8e62d220f83945afebd443d52cace6b0240e9c416039add63a3fce5371d08e25
+    kubeVersion: '>=1.19.0-0'
+    name: cyberchef
+    urls:
+    - https://github.com/k8s-at-our-homes/helm-charts/releases/download/cyberchef-4.2.0/cyberchef-4.2.0.tgz
+    version: 4.2.0
+  - apiVersion: v2
     created: "2026-11-22T07:55:52.590973064Z"
     digest: 7343d01a8d1cb1e2985c14cc90fc742c5e47d99d64e6420b5a4168fd65041fd8
     kubeVersion: '>=1.19.0-0'
@@ -9887,4 +9895,4 @@ entries:
     urls:
     - https://github.com/k8s-at-our-homes/helm-charts/releases/download/plugin-barman-cloud-0.1.0/plugin-barman-cloud-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-11T08:46:16.664672745Z"
+generated: "2026-12-11T08:53:07.99402277Z"
