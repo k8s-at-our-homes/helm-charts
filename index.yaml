@@ -4695,6 +4695,14 @@ entries:
     version: 1.0.0
   generic-device-plugin:
   - apiVersion: v2
+    created: "2026-12-11T08:53:42.542870831Z"
+    digest: e0206f7ebed4d646048861174e13945c746883f6c858b47b455fbaad41ec3918
+    kubeVersion: '>=1.19.0-0'
+    name: generic-device-plugin
+    urls:
+    - https://github.com/k8s-at-our-homes/helm-charts/releases/download/generic-device-plugin-2.5.0/generic-device-plugin-2.5.0.tgz
+    version: 2.5.0
+  - apiVersion: v2
     created: "2026-11-23T15:22:35.65541638Z"
     digest: 43935144258c81ab749e79725ddf0658c10bac57337fe978a9fafb198c3995c1
     kubeVersion: '>=1.19.0-0'
@@ -9912,4 +9920,4 @@ entries:
     urls:
     - https://github.com/k8s-at-our-homes/helm-charts/releases/download/plugin-barman-cloud-0.1.0/plugin-barman-cloud-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-11T08:53:24.891106599Z"
+generated: "2026-12-11T08:53:42.545154671Z"
