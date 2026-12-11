@@ -9402,6 +9402,14 @@ entries:
     version: 1.0.0
   mealie:
   - apiVersion: v2
+    created: "2026-12-11T08:46:16.663516942Z"
+    digest: f71a97b689c7622bf44ef0fdd626791164007b5609689ad97148a2c83b720212
+    kubeVersion: '>=1.19.0-0'
+    name: mealie
+    urls:
+    - https://github.com/k8s-at-our-homes/helm-charts/releases/download/mealie-2.12.0/mealie-2.12.0.tgz
+    version: 2.12.0
+  - apiVersion: v2
     created: "2026-11-13T09:08:35.797584496Z"
     digest: 1cf90d3c865d196a3a093cfa629bb3175a4b9ca3308101dd97a7d34b348587cb
     kubeVersion: '>=1.19.0-0'
@@ -9879,4 +9887,4 @@ entries:
     urls:
     - https://github.com/k8s-at-our-homes/helm-charts/releases/download/plugin-barman-cloud-0.1.0/plugin-barman-cloud-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-11T08:44:54.779578727Z"
+generated: "2026-12-11T08:46:16.664672745Z"
