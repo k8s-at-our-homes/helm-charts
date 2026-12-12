@@ -1,4 +1,4 @@
 apiVersion: v2
 name: adguard
-version: 5.0.1
+version: 5.0.2
 kubeVersion: ">=1.19.0-0"
