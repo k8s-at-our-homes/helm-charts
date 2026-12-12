@@ -2,6 +2,14 @@ apiVersion: v1
 entries:
   adguard:
   - apiVersion: v2
+    created: "2026-12-12T03:51:00.530436883Z"
+    digest: d6a8464e297ca748bc1097f6c5f3e57cf81f0846c622aa960ac3aaf808a10fe0
+    kubeVersion: '>=1.19.0-0'
+    name: adguard
+    urls:
+    - https://github.com/k8s-at-our-homes/helm-charts/releases/download/adguard-5.0.2/adguard-5.0.2.tgz
+    version: 5.0.2
+  - apiVersion: v2
     created: "2026-12-11T08:43:10.817876094Z"
     digest: 5ff71fe1b816e2e321eb14837882178db11018bb178565afcad1094e1c12ad02
     kubeVersion: '>=1.19.0-0'
@@ -9920,4 +9928,4 @@ entries:
     urls:
     - https://github.com/k8s-at-our-homes/helm-charts/releases/download/plugin-barman-cloud-0.1.0/plugin-barman-cloud-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-11T08:53:42.545154671Z"
+generated: "2026-12-12T03:51:00.531748719Z"
