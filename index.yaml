@@ -6638,6 +6638,23 @@ entries:
     version: 1.0.0
   immich:
   - apiVersion: v2
+    created: "2026-12-14T09:20:39.111946322Z"
+    dependencies:
+    - alias: redis
+      condition: redis.enabled
+      name: redis-ha
+      repository: https://dandydeveloper.github.io/charts
+      version: 4.43.0
+    digest: 051a6623db04dea64451e1138b70cbac0ac249410ef11e6fb5322eaff684ab6d
+    home: https://immich.app
+    kubeVersion: '>=1.19.0-0'
+    name: immich
+    sources:
+    - https://github.com/immich-app/immich
+    urls:
+    - https://github.com/k8s-at-our-homes/helm-charts/releases/download/immich-12.7.0/immich-12.7.0.tgz
+    version: 12.7.0
+  - apiVersion: v2
     created: "2026-12-14T08:51:18.977453393Z"
     dependencies:
     - alias: redis
@@ -9987,4 +10004,4 @@ entries:
     urls:
     - https://github.com/k8s-at-our-homes/helm-charts/releases/download/plugin-barman-cloud-0.1.0/plugin-barman-cloud-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-14T09:11:37.460559921Z"
+generated: "2026-12-14T09:20:39.113356274Z"
