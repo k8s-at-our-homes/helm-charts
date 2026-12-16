@@ -4166,6 +4166,18 @@ entries:
     version: 0.0.1
   gatus:
   - apiVersion: v2
+    created: "2026-12-16T19:12:57.108650899Z"
+    dependencies:
+    - name: gatus
+      repository: https://twin.github.io/helm-charts
+      version: 1.5.0
+    digest: 862b20eff9ab575dbb10ba3e1a02b0c9cbead52af1eecf46ef0e692042bb344a
+    kubeVersion: '>=1.19.0-0'
+    name: gatus
+    urls:
+    - https://github.com/k8s-at-our-homes/helm-charts/releases/download/gatus-4.5.2/gatus-4.5.2.tgz
+    version: 4.5.2
+  - apiVersion: v2
     created: "2026-11-02T18:59:27.534957135Z"
     dependencies:
     - name: gatus
@@ -6705,6 +6717,23 @@ entries:
     - https://github.com/k8s-at-our-homes/helm-charts/releases/download/home-assistant-1.0.0/home-assistant-1.0.0.tgz
     version: 1.0.0
   immich:
+  - apiVersion: v2
+    created: "2026-12-16T19:12:57.357082028Z"
+    dependencies:
+    - alias: redis
+      condition: redis.enabled
+      name: redis-ha
+      repository: https://dandydeveloper.github.io/charts
+      version: 4.50.0
+    digest: f2582aba260a5982089f46adbc061f58848f47b0f281d8514c6cbd273f5262b1
+    home: https://immich.app
+    kubeVersion: '>=1.19.0-0'
+    name: immich
+    sources:
+    - https://github.com/immich-app/immich
+    urls:
+    - https://github.com/k8s-at-our-homes/helm-charts/releases/download/immich-12.11.0/immich-12.11.0.tgz
+    version: 12.11.0
   - apiVersion: v2
     created: "2026-12-15T06:13:59.444919978Z"
     dependencies:
@@ -10131,4 +10160,4 @@ entries:
     urls:
     - https://github.com/k8s-at-our-homes/helm-charts/releases/download/plugin-barman-cloud-0.1.0/plugin-barman-cloud-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-15T13:48:41.416737215Z"
+generated: "2026-12-16T19:12:57.358399382Z"
