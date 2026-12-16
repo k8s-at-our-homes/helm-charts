@@ -82,6 +82,7 @@ database:
     s3:
       endpoint: ''
       endpointCA: {}
+      sseCustomerKey: {}
       accessKeyName: 'ACCESS_KEY'
       secretKeyName: 'SECRET_KEY'
     azure:

@@ -32,6 +32,23 @@ database:
 
 ---
 
+### Database backup SSE-C
+
+S3-compatible backup endpoints can use SSE-C with Barman Cloud Plugin 0.16.0
+or later. Set `database.backups.s3.sseCustomerKey` to a Secret reference whose
+value is a base64-encoded 32-byte AES key:
+
+```yaml
+database:
+  backups:
+    s3:
+      sseCustomerKey:
+        name: s3-sse-c
+        key: key
+```
+
+Keep the key secret and unchanged; it is required to decrypt existing backups.
+
 ### Redis Configuration
 
 Redis is configured via the `redis` values section. By default, it runs in standalone mode without authentication:

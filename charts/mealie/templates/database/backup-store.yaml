@@ -23,6 +23,11 @@ spec:
       secretAccessKey:
         name: {{ .Values.database.backups.secretName }}
         key: {{ .Values.database.backups.s3.secretKeyName }}
+      {{- with .Values.database.backups.s3.sseCustomerKey }}
+      sseCustomerKey:
+        name: {{ .name | quote }}
+        key: {{ .key | quote }}
+      {{- end }}
     {{- else if eq .Values.database.backups.provider "azure" }}
     azureCredentials:
       connectionString:
