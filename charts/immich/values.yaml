@@ -55,6 +55,7 @@ database:
     provider: azure # azure, s3
     s3:
       endpoint: ''
+      endpointCA: {}
       accessKeyName: 'ACCESS_KEY'
       secretKeyName: 'SECRET_KEY'
     azure:

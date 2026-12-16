@@ -10,6 +10,11 @@ spec:
   configuration:
     destinationPath: {{ .Values.database.backups.destination | quote }}
     {{- if eq .Values.database.backups.provider "s3" }}
+    {{- with .Values.database.backups.s3.endpointCA }}
+    endpointCA:
+      name: {{ .name | quote }}
+      key: {{ .key | quote }}
+    {{- end }}
     endpointURL: {{ .Values.database.backups.s3.endpoint | quote }}
     s3Credentials:
       accessKeyId:
