@@ -15,6 +15,20 @@ Or get the chart from ghcr.io:
 helm install immich oci://ghcr.io/k8s-at-our-homes/helm-charts
 ```
 
+## Database backup endpoint CA
+
+For an S3-compatible backup endpoint using a custom CA, set `database.backups.s3.endpointCA`
+to a Secret reference:
+
+```yaml
+database:
+  backups:
+    s3:
+      endpointCA:
+        name: s3-ca
+        key: ca.crt
+```
+
 ## Animal detection
 
 Set `machineLearning.animals.enabled: true` to run the [immich-animals](https://github.com/rtp4jc/immich-animals) sidecar next to the machine-learning container. Dogs and cats then show up in the People tab. You don't need to change any Immich settings: the sidecar takes over the machine-learning service port and forwards everything else to the ML container on `upstreamPort`.

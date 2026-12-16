@@ -16,6 +16,20 @@ Or install directly from ghcr.io:
 helm install dawarich oci://ghcr.io/k8s-at-our-homes/helm-charts
 ```
 
+## Database backup endpoint CA
+
+For an S3-compatible backup endpoint using a custom CA, set `database.backups.s3.endpointCA`
+to a Secret reference:
+
+```yaml
+database:
+  backups:
+    s3:
+      endpointCA:
+        name: s3-ca
+        key: ca.crt
+```
+
 ---
 
 ### Redis Configuration
