@@ -1053,6 +1053,23 @@ entries:
     version: 1.0.0
   dawarich:
   - apiVersion: v2
+    created: "2026-12-16T20:37:32.487660348Z"
+    dependencies:
+    - alias: redis
+      condition: redis.enabled
+      name: redis-ha
+      repository: https://dandydeveloper.github.io/charts
+      version: 4.50.0
+    digest: 0285ee8f82662117d52e14369715e46a4e284ad5415fa3e098b786eb17dd23c1
+    home: https://dawarich.app/
+    kubeVersion: '>=1.19.0-0'
+    name: dawarich
+    sources:
+    - https://github.com/Freika/dawarich
+    urls:
+    - https://github.com/k8s-at-our-homes/helm-charts/releases/download/dawarich-13.20.2/dawarich-13.20.2.tgz
+    version: 13.20.2
+  - apiVersion: v2
     created: "2026-12-16T19:58:52.181661569Z"
     dependencies:
     - alias: redis
@@ -6743,6 +6760,23 @@ entries:
     version: 1.0.0
   immich:
   - apiVersion: v2
+    created: "2026-12-16T20:37:32.695770544Z"
+    dependencies:
+    - alias: redis
+      condition: redis.enabled
+      name: redis-ha
+      repository: https://dandydeveloper.github.io/charts
+      version: 4.50.0
+    digest: 6d3b6431fcfefddf42e10e9a27aab21a4dfe94c3f83294fef170a342a8ab8f45
+    home: https://immich.app
+    kubeVersion: '>=1.19.0-0'
+    name: immich
+    sources:
+    - https://github.com/immich-app/immich
+    urls:
+    - https://github.com/k8s-at-our-homes/helm-charts/releases/download/immich-12.11.3/immich-12.11.3.tgz
+    version: 12.11.3
+  - apiVersion: v2
     created: "2026-12-16T19:58:52.466261458Z"
     dependencies:
     - alias: redis
@@ -9726,6 +9760,14 @@ entries:
     version: 1.0.0
   mealie:
   - apiVersion: v2
+    created: "2026-12-16T20:37:32.949045901Z"
+    digest: 58691d2f9d7a6dd66897f31c74a08eb2f13fb432034b52ae345dd667dd37c265
+    kubeVersion: '>=1.19.0-0'
+    name: mealie
+    urls:
+    - https://github.com/k8s-at-our-homes/helm-charts/releases/download/mealie-2.13.2/mealie-2.13.2.tgz
+    version: 2.13.2
+  - apiVersion: v2
     created: "2026-12-16T19:58:52.741411839Z"
     digest: 080ddbfd320a976fb120f6ff4c43d3d07d4f36531541f3035b30ac81746a6c76
     kubeVersion: '>=1.19.0-0'
@@ -10227,4 +10269,4 @@ entries:
     urls:
     - https://github.com/k8s-at-our-homes/helm-charts/releases/download/plugin-barman-cloud-0.1.0/plugin-barman-cloud-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-16T19:58:52.743428162Z"
+generated: "2026-12-16T20:37:32.950503774Z"
