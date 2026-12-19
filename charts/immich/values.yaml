@@ -69,7 +69,7 @@ machineLearning:
   image:
     registry: ghcr.io
     repository: immich-app/immich-machine-learning
-    tag: v3.4.3
+    tag: v4.0.0
     pullPolicy: IfNotPresent
   
   modelPreload:
@@ -119,7 +119,7 @@ server:
   image:
     registry: ghcr.io
     repository: immich-app/immich-server
-    tag: v3.4.3
+    tag: v4.0.0
     pullPolicy: IfNotPresent
   podSecurityContext: {}
 
