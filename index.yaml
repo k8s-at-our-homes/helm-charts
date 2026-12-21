@@ -1061,6 +1061,23 @@ entries:
     version: 1.0.0
   dawarich:
   - apiVersion: v2
+    created: "2026-12-21T07:58:29.505595634Z"
+    dependencies:
+    - alias: redis
+      condition: redis.enabled
+      name: redis-ha
+      repository: https://dandydeveloper.github.io/charts
+      version: 4.52.0
+    digest: 5445e03ec2bff2768980fbb1ceaa56d088f186fb695917f374f4d40a57646cbf
+    home: https://dawarich.app/
+    kubeVersion: '>=1.19.0-0'
+    name: dawarich
+    sources:
+    - https://github.com/Freika/dawarich
+    urls:
+    - https://github.com/k8s-at-our-homes/helm-charts/releases/download/dawarich-13.23.0/dawarich-13.23.0.tgz
+    version: 13.23.0
+  - apiVersion: v2
     created: "2026-12-18T08:56:13.159220725Z"
     dependencies:
     - alias: redis
@@ -10393,4 +10410,4 @@ entries:
     urls:
     - https://github.com/k8s-at-our-homes/helm-charts/releases/download/plugin-barman-cloud-0.1.0/plugin-barman-cloud-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-21T07:58:08.477530602Z"
+generated: "2026-12-21T07:58:29.506352114Z"
