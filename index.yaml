@@ -4284,6 +4284,18 @@ entries:
     version: 0.0.1
   gatus:
   - apiVersion: v2
+    created: "2026-12-23T16:41:40.726995359Z"
+    dependencies:
+    - name: gatus
+      repository: https://twin.github.io/helm-charts
+      version: 1.5.0
+    digest: 10a2ae11215c0bd2400450d59ea7d37c2e32eb48a3a0d0a50a6cd01df95dfc98
+    kubeVersion: '>=1.19.0-0'
+    name: gatus
+    urls:
+    - https://github.com/k8s-at-our-homes/helm-charts/releases/download/gatus-4.7.1/gatus-4.7.1.tgz
+    version: 4.7.1
+  - apiVersion: v2
     created: "2026-12-18T08:53:28.761961109Z"
     dependencies:
     - name: gatus
@@ -10452,4 +10464,4 @@ entries:
     urls:
     - https://github.com/k8s-at-our-homes/helm-charts/releases/download/plugin-barman-cloud-0.1.0/plugin-barman-cloud-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-23T08:17:12.631510491Z"
+generated: "2026-12-23T16:41:40.728485385Z"
