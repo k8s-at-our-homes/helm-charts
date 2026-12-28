@@ -5499,6 +5499,14 @@ entries:
     version: 1.0.0
   home-assistant:
   - apiVersion: v2
+    created: "2026-12-28T23:06:26.97100777Z"
+    digest: 96a7920e62bfe7e08949cc2ddaa25bda2e8bdfa765875e04c35eab01e4db813c
+    kubeVersion: '>=1.19.0-0'
+    name: home-assistant
+    urls:
+    - https://github.com/k8s-at-our-homes/helm-charts/releases/download/home-assistant-4.13.1/home-assistant-4.13.1.tgz
+    version: 4.13.1
+  - apiVersion: v2
     created: "2026-12-26T20:38:38.890663048Z"
     digest: 6651d76d88500e12aa93a69115aa117a441b303f377f61fc5309d38672f01f8b
     kubeVersion: '>=1.19.0-0'
@@ -10520,4 +10528,4 @@ entries:
     urls:
     - https://github.com/k8s-at-our-homes/helm-charts/releases/download/plugin-barman-cloud-0.1.0/plugin-barman-cloud-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-26T20:38:55.570449091Z"
+generated: "2026-12-28T23:06:26.973601295Z"
