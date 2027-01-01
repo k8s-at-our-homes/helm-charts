@@ -4,6 +4,18 @@
     "config:recommended",
     ":gitSignOff"
   ],
+  "customManagers": [
+    {
+      "description": "Track versions in // renovate: comments above devcontainer feature options, which the built-in devcontainer manager does not extract",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.devcontainer\\/[^/]+\\/devcontainer\\.json$/"
+      ],
+      "matchStrings": [
+        "// renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?\\n\\s*\"[^\"]+\":\\s*\"(?<currentValue>[^\"]+)\""
+      ]
+    }
+  ],
   "packageRules": [
     {
       "matchUpdateTypes": [
