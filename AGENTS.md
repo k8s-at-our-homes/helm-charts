@@ -11,6 +11,8 @@ GHCR.
 - `images/<image>/` — custom container images, one directory per image with a `Dockerfile`
 - `.github/workflows/` — CI: chart build (pull requests), image build (PRs and main),
   chart release (main)
+- `.devcontainer/` — dev container definitions; the `opencode/` container has its own
+  README covering the optional `AGENT_ENV_HOME` persistent config
 - `renovate.json` — dependency automation
 
 Chart-specific conventions live in `charts/AGENTS.md`; image conventions live in

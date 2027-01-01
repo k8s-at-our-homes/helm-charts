@@ -4,9 +4,18 @@
   "remoteUser": "root", // Rootless Docker maps container UID 0 to the host UID owning workspace files.
   "updateRemoteUserUID": false,
 
+  // Creates the bind-mount source on the host before the container starts: docker --mount
+  // fails hard on a missing source and the devcontainer CLI never creates it. The
+  // ${VAR:-default} syntax survives devcontainer variable substitution verbatim (unknown
+  // variables are left untouched) and is expanded by the host shell, which inherits the
+  // same environment the ${localEnv:...} mount source above is resolved from.
+  "initializeCommand": "mkdir -p \"${AGENT_ENV_HOME:-/tmp}/opencode\"",
+
   "mounts": [
-    // Generic OpenCode config (provider, global AGENTS.md, rtk plugin), bind-mounted from the host.
-    "source=${localEnv:AGENT_ENV_HOME}/opencode,target=/root/.config/opencode,type=bind",
+    // Generic OpenCode config (provider, global AGENTS.md, rtk plugin) from the host.
+    // Optional: when AGENT_ENV_HOME is unset this falls back to an ephemeral /tmp/opencode
+    // directory, so the container works without any host setup. See README.md.
+    "source=${localEnv:AGENT_ENV_HOME:/tmp}/opencode,target=/root/.config/opencode,type=bind",
     // Named volume persists OpenCode's SQLite database (auth credentials) across containers and repos.
     "source=opencode-data,target=/root/.local/share/opencode,type=volume"
   ],
@@ -16,7 +25,6 @@
       // renovate: datasource=github-releases depName=anomalyco/opencode versioning=semver
       "version": "2.7.0"
     },
-    "ghcr.io/devcontainers/features/powershell:2.0.4": {},
     "ghcr.io/postfinance/devcontainer-features/kubectl:1.1.1": {
       // renovate: datasource=docker depName=alpine/kubectl versioning=semver
       "version": "1.38.0",
@@ -24,10 +32,6 @@
       "helmVersion": "4.3.3",
       "kubectxVersion": "none",
       "kubensVersion": "none"
-    },
-    "ghcr.io/devcontainers-extra/features/talosctl:1.0.1": {
-      // renovate: datasource=github-releases depName=siderolabs/talos versioning=semver
-      "version": "v1.15.0"
     },
     "ghcr.io/jsburckhardt/devcontainer-features/rtk:1.0.0": {
       // renovate: datasource=github-releases depName=rtk-ai/rtk versioning=semver
