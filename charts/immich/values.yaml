@@ -71,10 +71,6 @@ machineLearning:
     repository: immich-app/immich-machine-learning
     tag: v4.0.1
     pullPolicy: IfNotPresent
-  
-  modelPreload:
-    objectRecognition: # 'immich-app/ViT-L-16-SigLIP-384__webli'
-    faceRecognition: # 'immich-app/buffalo_l'
 
   # Animal detection sidecar (https://github.com/rtp4jc/immich-animals).
   # Runs in the machine-learning pod and takes over port 3003, moving the ML container to upstreamPort.
