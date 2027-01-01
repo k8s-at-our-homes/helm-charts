@@ -1,7 +1,7 @@
 # OpenCode dev container
 
 Dev container for working on this repository with [OpenCode](https://opencode.ai),
-plus the Kubernetes tooling used here (kubectl, helm, talosctl, ripgrep, powershell).
+plus the Kubernetes tooling used here (kubectl, helm, ripgrep).
 
 The repository also has a plain `copilot` container in `.devcontainer/devcontainer.json`.
 In VS Code, run "Dev Containers: Reopen in Container" and pick the `opencode` folder.
