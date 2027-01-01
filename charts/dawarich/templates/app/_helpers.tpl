@@ -75,8 +75,6 @@ helm.sh/chart: {{ include "dawarich.chartName" . }}
 - name: DOMAIN
   value: {{ .Values.hostname | quote }}
 # config
-- name: MIN_MINUTES_SPENT_IN_CITY
-  value: {{ .Values.config.minimumMinutesSpentInCity | quote }}
 - name: TIME_ZONE
   value: {{ .Values.config.timezone }}
 - name: ALLOW_EMAIL_PASSWORD_REGISTRATION
