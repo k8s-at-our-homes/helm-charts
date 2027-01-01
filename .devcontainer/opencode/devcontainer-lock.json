@@ -1,0 +1,24 @@
+{
+  "features": {
+    "ghcr.io/devcontainer-community/devcontainer-features/ripgrep:1.0.3": {
+      "version": "1.0.3",
+      "resolved": "ghcr.io/devcontainer-community/devcontainer-features/ripgrep@sha256:5fed7bcc70a222974726a47146f257b58cc96240513ed424793457e39bd7448a",
+      "integrity": "sha256:5fed7bcc70a222974726a47146f257b58cc96240513ed424793457e39bd7448a"
+    },
+    "ghcr.io/jsburckhardt/devcontainer-features/opencode:1.1.1": {
+      "version": "1.1.1",
+      "resolved": "ghcr.io/jsburckhardt/devcontainer-features/opencode@sha256:047f9144ad6540ee416cc2ea170f41bfae887c6c2cd883e14d2ab44a1ce20fc8",
+      "integrity": "sha256:047f9144ad6540ee416cc2ea170f41bfae887c6c2cd883e14d2ab44a1ce20fc8"
+    },
+    "ghcr.io/jsburckhardt/devcontainer-features/rtk:1.0.0": {
+      "version": "1.0.0",
+      "resolved": "ghcr.io/jsburckhardt/devcontainer-features/rtk@sha256:f393df8514c943c260e22e0e89fc224e3ba0ca6eeccbd6c562741cf8d7acfde4",
+      "integrity": "sha256:f393df8514c943c260e22e0e89fc224e3ba0ca6eeccbd6c562741cf8d7acfde4"
+    },
+    "ghcr.io/postfinance/devcontainer-features/kubectl:1.1.1": {
+      "version": "1.1.1",
+      "resolved": "ghcr.io/postfinance/devcontainer-features/kubectl@sha256:b1f982f6141f180e73db31a46ee6f50a3fb07c3720527e143536a6a31e84f27a",
+      "integrity": "sha256:b1f982f6141f180e73db31a46ee6f50a3fb07c3720527e143536a6a31e84f27a"
+    }
+  }
+}
