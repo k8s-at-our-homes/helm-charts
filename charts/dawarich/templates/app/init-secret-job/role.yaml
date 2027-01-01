@@ -2,9 +2,19 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: {{ include "common.fullname" . }}-init-secret-job
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+    # Run before the init-secret Job hook (weight 0) so its RBAC exists.
+    "helm.sh/hook-weight": "-10"
   labels:
     {{- include "dawarich.secretInit.objectLabels" . | nindent 4 }}
 rules:
+  # create cannot be scoped by resourceNames: Kubernetes never matches create
+  # requests against a rule that names specific resources.
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["create"]
   - apiGroups: [""]
     resources: ["secrets"]
     resourceNames: [{{ printf "%s-secret" (include "common.fullname" .) | quote }}]

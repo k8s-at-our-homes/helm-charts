@@ -2,7 +2,6 @@ hostname: timeline.example.com
 
 config:
   timezone: Europe/Amsterdam
-  minimumMinutesSpentInCity: 60
   allowEmailPasswordRegistration: false
   oidc:
     enabled: false

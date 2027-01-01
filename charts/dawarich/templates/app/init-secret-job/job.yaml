@@ -26,9 +26,17 @@ spec:
             - |
               secret={{ printf "%s-secret" (include "common.fullname" .) | quote }}
               namespace={{ .Release.Namespace | quote }}
-              existing=$(kubectl get secret "$secret" -n "$namespace" -o jsonpath='{.data.secret-key-base}')
-              if [ -z "$existing" ]; then
-                key=$(head -c 64 /dev/urandom | od -An -tx1 | tr -d ' \n')
+              existing=$(kubectl get secret "$secret" -n "$namespace" -o jsonpath='{.data.secret-key-base}' 2>/dev/null || true)
+              if [ -n "$existing" ]; then
+                # The key signs sessions and derives 2FA/credential encryption;
+                # never regenerate it, only fill in a missing key.
+                exit 0
+              fi
+              key=$(head -c 64 /dev/urandom | od -An -tx1 | tr -d ' \n')
+              if kubectl get secret "$secret" -n "$namespace" >/dev/null 2>&1; then
                 kubectl patch secret "$secret" -n "$namespace" --type merge \
                   -p "{\"stringData\":{\"secret-key-base\":\"$key\"}}"
+              else
+                kubectl create secret generic "$secret" -n "$namespace" \
+                  --from-literal=secret-key-base="$key"
               fi

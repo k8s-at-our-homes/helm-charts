@@ -67,40 +67,43 @@ with a read-only root filesystem. Writable application paths are backed by
 ephemeral storage, including the Rails database schema directory, while
 Photon geodata remains on its persistent volume.
 
-Both containers run Rails in production mode. The chart generates a
-`SECRET_KEY_BASE` in a Kubernetes Secret on first install and reuses it on
-upgrades. Back up this Secret: changing or losing the key signs everyone out
-and can make encrypted archives unreadable. The chart manages an initially
-empty `<chart-fullname>-secret`; a post-install/post-upgrade Helm hook patches
-in `secret-key-base` only if the key is missing. Helm and GitOps tools can
-track and remove the Secret on uninstall without storing the key in chart
-values. Back up the Secret **before** uninstalling; reinstalling generates a
-new key. The hook's ServiceAccount and RBAC are also chart-managed, and the
-Job is removed when it finishes.
+Both containers run Rails in production mode. The chart manages an initially
+empty `<chart-fullname>-secret`; a pre-install/pre-upgrade Helm hook generates
+`secret-key-base` and only fills in the key when it is missing — it never
+regenerates an existing key. The key signs sessions and, since Dawarich 1.26,
+encryption of 2FA and integration credentials derives from it, so losing it
+signs everyone out and can make encrypted data unreadable. Back up the Secret
+**before** uninstalling; reinstalling generates a new key.
 
-When upgrading an installation using the earlier unmanaged Secret hook,
-first give the existing Secret to Helm rather than deleting it (which would
-lose the key). Adopt any existing hook ServiceAccount, Role and RoleBinding
-too, so they can be cleaned up on uninstall. For a Helm release named
-`dawarich` in namespace `default`, run:
+The hook runs before the chart's own resources are created, so the key exists
+before the application Pods start: `helm install --wait` and Argo CD health
+gates do not block on a key that never arrives. The Job and its
+ServiceAccount, Role and RoleBinding are Helm hooks: they are created for each
+install/upgrade, run in order, and deleted when they succeed. The hook is
+idempotent — a no-op on every later Helm upgrade and Argo CD sync — and the
+key it adds is not removed by Helm upgrades or by Argo CD applying the chart's
+empty Secret.
+
+One caveat: a fresh plain `helm install` cannot complete, because the hook
+creates the Secret before Helm creates the chart's initially empty Secret
+resource, and Helm fails with `AlreadyExists`. Argo CD applies resources with
+`kubectl apply`, which updates the existing Secret instead, so GitOps installs
+are unaffected. If you hit this with plain Helm, re-running
+`helm upgrade --install` completes the release.
+
+When upgrading an installation using the earlier unmanaged Secret hook, first
+give the existing Secret to Helm rather than deleting it (which would lose the
+key). For a Helm release named `dawarich` in namespace `default`, run:
 
 ```bash
-kubectl -n default label secret/dawarich-secret serviceaccount/dawarich-init-secret-job role/dawarich-init-secret-job rolebinding/dawarich-init-secret-job app.kubernetes.io/managed-by=Helm --overwrite
-kubectl -n default annotate secret/dawarich-secret serviceaccount/dawarich-init-secret-job role/dawarich-init-secret-job rolebinding/dawarich-init-secret-job meta.helm.sh/release-name=dawarich meta.helm.sh/release-namespace=default --overwrite
+kubectl -n default label secret/dawarich-secret app.kubernetes.io/managed-by=Helm --overwrite
+kubectl -n default annotate secret/dawarich-secret meta.helm.sh/release-name=dawarich meta.helm.sh/release-namespace=default --overwrite
 ```
 
-If the previous release used `existingSecret`, those hook RBAC resources
-will not exist; adopt only the Secret if it has the chart's expected name.
-Replace the release name and namespace in both the resource names and
-annotations if yours differ. The secret hook runs after normal chart
-resources are created. On a new install, `helm install --wait` can block
-the post-install hook while waiting for the app to become ready without
-its key; install without `--wait` and then verify that the Job completes
-and both containers become ready. Argo CD translates Helm post-install
-hooks into PostSync hooks; its default health gate can likewise block this
-bootstrap on a new installation. This Helm-hook-based bootstrap therefore
-requires a separately configured sync/health strategy for an Argo CD
-first install.
+Replace the release name and namespace in both the resource name and the
+annotations if yours differ. Any ServiceAccount, Role and RoleBinding left
+over from that earlier design are unused now — the chart creates them as hooks
+on every install/upgrade — so delete them.
 
 The `hostname` value also sets `DOMAIN`, which production email links need.
 Set it to the public hostname of your instance (without a scheme or path).
