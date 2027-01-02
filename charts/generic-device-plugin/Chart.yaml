@@ -1,4 +1,4 @@
 apiVersion: v2
 name: generic-device-plugin
-version: 2.8.0
+version: 2.9.0
 kubeVersion: ">=1.19.0-0"
